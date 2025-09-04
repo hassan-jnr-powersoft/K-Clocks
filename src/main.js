@@ -1,12 +1,28 @@
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-
+import { createApp, nextTick } from 'vue'
 import App from './App.vue'
-import router from './router'
-
+import * as eva from 'eva-icons' // <-- important
+import './css/main.css'
 const app = createApp(App)
 
-app.use(createPinia())
-app.use(router)
+app.mixin({
+  mounted() {
+    nextTick(() => {
+      try {
+        eva.replace()
+      } catch (err) {
+        console.error('EVA icon replace failed:', err)
+      }
+    })
+  },
+  updated() {
+    nextTick(() => {
+      try {
+        eva.replace()
+      } catch (err) {
+        console.error('EVA icon replace failed:', err)
+      }
+    })
+  }
+})
 
 app.mount('#app')
